@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Online Registration Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="site-title" href="index.html">Online Registration Portal</a>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="wrap">
+      <h1>Registration Form</h1>
+      <p>Enter your details to complete your registration.</p>
+    </div>
+  </section>
+
+  <main class="wrap main" id="apply">
+
+    <!-- Step indicator + progress bar -->
+    <div class="progress-card">
+      <ol class="stepper" aria-label="Registration steps">
+        <li class="step active"><a href="#sec-personal"><span class="dot"><span>1</span></span><span class="label">Personal</span></a></li>
+        <li class="step"><a href="#sec-education"><span class="dot"><span>2</span></span><span class="label">Education</span></a></li>
+        <li class="step"><a href="#sec-application"><span class="dot"><span>3</span></span><span class="label">Application</span></a></li>
+        <li class="step"><a href="#sec-additional"><span class="dot"><span>4</span></span><span class="label">Additional</span></a></li>
+        <li class="step"><a href="#sec-declaration"><span class="dot"><span>5</span></span><span class="label">Declaration</span></a></li>
+      </ol>
+      <div class="progress-label"><span>Form completion</span><strong id="progressText">0%</strong></div>
+      <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+    </div>
+
+    <div id="formAlert" class="alert" role="alert" hidden></div>
+
+    <form id="applicationForm" action="submit.php" method="post" novalidate>
+
+      <!-- 1. PERSONAL INFORMATION -->
+      <section class="card" id="sec-personal">
+        <div class="card-head"><span class="sec-no">1</span><div><h2>Personal Information</h2><p>Basic details so we can identify and contact you.</p></div></div>
+        <div class="grid">
+          <div class="field">
+            <label for="fullName">Full Name <span class="req">*</span></label>
+            <input type="text" id="fullName" name="fullName" class="v" placeholder="As on your official documents" maxlength="60">
+            <small class="error"></small>
+          </div>
+          <div class="field">
+            <label for="dob">Date of Birth <span class="req">*</span></label>
+            <input type="date" id="dob" name="dob" class="v">
+            <small class="error"></small>
+          </div>
+          <div class="field" id="genderField">
+            <label>Gender <span class="req">*</span></label>
+            <div class="options">
+              <label><input type="radio" name="gender" value="Male"> Male</label>
+              <label><input type="radio" name="gender" value="Female"> Female</label>
+              <label><input type="radio" name="gender" value="Other"> Other</label>
+            </div>
+            <small class="error"></small>
+          </div>
+          <div class="field">
+            <label for="email">Email Address <span class="req">*</span></label>
+            <input type="email" id="email" name="email" class="v" placeholder="name@example.com">
+            <small class="error"></small>
+          </div>
+          <div class="field">
+            <label for="mobile">Mobile Number <span class="req">*</span></label>
+            <input type="tel" id="mobile" name="mobile" class="v" placeholder="10-digit number" maxlength="10" inputmode="numeric">
+            <small class="error"></small>
+          </div>
+          <div class="field full">
+            <label for="address">Address <span class="req">*</span></label>
+            <textarea id="address" name="address" class="v" rows="3" placeholder="House no., street, city, state, PIN code"></textarea>
+            <small class="error"></small>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. EDUCATIONAL INFORMATION -->
+      <section class="card" id="sec-education">
+        <div class="card-head"><span class="sec-no">2</span><div><h2>Educational Information</h2><p>Your most recent academic background.</p></div></div>
+        <div class="grid">
+          <div class="field">
+            <label for="qualification">Current Qualification <span class="req">*</span></label>
+            <select id="qualification" name="qualification" class="v">
+              <option value="">Select qualification</option>
+              <option>Diploma</option>
+              <option>12th / PUC</option>
+              <option>B.E. / B.Tech</option>
+              <option>B.Sc</option>
+              <option>BCA</option>
+              <option>Other</option>
+            </select>
+            <small class="error"></small>
+          </div>
+          <div class="field">
+            <label for="college">College / Institution Name <span class="req">*</span></label>
+            <input type="text" id="college" name="college" class="v" placeholder="Name of your college">
+            <small class="error"></small>
+          </div>
+          <div class="field">
+            <label for="university">University <span class="req">*</span></label>
+            <input type="text" id="university" name="university" class="v" placeholder="Name of your university">
+            <small class="error"></small>
+          </div>
+          <div class="field">
+            <label for="branch">Course / Branch <span class="req">*</span></label>
+            <input type="text" id="branch" name="branch" class="v" placeholder="e.g. Computer Science and Engineering">
+            <small class="error"></small>
+          </div>
+          <div class="field">
+            <label for="yearOfStudy">Year of Study <span class="req">*</span></label>
+            <select id="yearOfStudy" name="yearOfStudy" class="v">
+              <option value="">Select year</option>
+              <option>1st Year</option>
+              <option>2nd Year</option>
+              <option>3rd Year</option>
+              <option>4th Year</option>
+              <option>Completed</option>
+            </select>
+            <small class="error"></small>
+          </div>
+          <div class="field">
+            <label for="percentage">Previous Academic Percentage <span class="req">*</span></label>
+            <input type="number" id="percentage" name="percentage" class="v" placeholder="e.g. 78.5" min="0" max="100" step="0.01">
+            <small class="error"></small>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. APPLICATION DETAILS -->
+      <section class="card" id="sec-application">
+        <div class="card-head"><span class="sec-no">3</span><div><h2>Application Details</h2><p>Choose the course and study mode you are applying for.</p></div></div>
+        <div class="grid">
+          <div class="field">
+            <label for="courseApplying">Course Applying For <span class="req">*</span></label>
+            <select id="courseApplying" name="courseApplying" class="v">
+              <option value="">Select course</option>
+              <option>B.E. Computer Science and Engineering</option>
+              <option>B.E. Information Science and Engineering</option>
+              <option>B.E. Electronics and Communication</option>
+              <option>M.Tech Computer Science</option>
+              <option>MCA</option>
+              <option>MBA</option>
+            </select>
+            <small class="error"></small>
+          </div>
+          <div class="field">
+            <label for="academicYear">Academic Year <span class="req">*</span></label>
+            <select id="academicYear" name="academicYear" class="v">
+              <option value="">Select academic year</option>
+              <option>2026-27</option>
+              <option>2027-28</option>
+            </select>
+            <small class="error"></small>
+          </div>
+          <div class="field" id="modeField">
+            <label>Mode of Study <span class="req">*</span></label>
+            <div class="options">
+              <label><input type="radio" name="mode" value="Online"> Online</label>
+              <label><input type="radio" name="mode" value="Offline"> Offline</label>
+            </div>
+            <small class="error"></small>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. ADDITIONAL INFORMATION -->
+      <section class="card" id="sec-additional">
+        <div class="card-head"><span class="sec-no">4</span><div><h2>Additional Information</h2><p>Optional, but it helps us understand you better.</p></div></div>
+        <div class="grid">
+          <div class="field full">
+            <label for="skills">Skills</label>
+            <input type="text" id="skills" name="skills" placeholder="e.g. HTML, CSS, Java, Python" maxlength="200">
+          </div>
+          <div class="field full">
+            <label>Areas of Interest</label>
+            <div class="options">
+              <label><input type="checkbox" name="interests[]" value="Web Development"> Web Development</label>
+              <label><input type="checkbox" name="interests[]" value="Artificial Intelligence"> Artificial Intelligence</label>
+              <label><input type="checkbox" name="interests[]" value="Cyber Security"> Cyber Security</label>
+              <label><input type="checkbox" name="interests[]" value="Data Science"> Data Science</label>
+              <label><input type="checkbox" name="interests[]" value="Cloud Computing"> Cloud Computing</label>
+              <label><input type="checkbox" name="interests[]" value="Internet of Things"> Internet of Things</label>
+              <label><input type="checkbox" name="interests[]" value="Mobile Apps"> Mobile Apps</label>
+            </div>
+          </div>
+          <div class="field full">
+            <label for="intro">Brief Introduction</label>
+            <textarea id="intro" name="intro" rows="4" maxlength="500" placeholder="Tell us a little about yourself."></textarea>
+            <small class="hint"><span id="introCount">0</span> / 500 characters</small>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. DECLARATION -->
+      <section class="card" id="sec-declaration">
+        <div class="card-head"><span class="sec-no">5</span><div><h2>Declaration</h2><p>Please confirm before you submit.</p></div></div>
+        <div class="field" id="declField">
+          <label class="declaration">
+            <input type="checkbox" id="declaration" name="declaration" value="yes">
+            <span>I declare that the information provided above is true and correct to the best of my knowledge.</span>
+          </label>
+          <small class="error"></small>
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn btn-primary" id="submitBtn">Submit Registration</button>
+          <button type="reset" class="btn btn-ghost" id="resetBtn">Reset</button>
+        </div>
+      </section>
+
+    </form>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">Online Registration Portal &nbsp;&middot;&nbsp; Fields marked <span class="req">*</span> are required.</div>
+  </footer>
+
+  <!-- jQuery from CDN, then our own script -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
